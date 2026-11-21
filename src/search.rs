@@ -514,6 +514,10 @@ fn search<NODE: NodeType>(
         if !tt_pv && depth >= 2 && reduction > 0 && eval_delta > 57 {
             depth -= 1;
         }
+
+        if td.stack[ply - 1].mv.is_null() && eval_delta < -16 {
+            return beta;
+        }
     }
 
     let potential_singularity = depth >= 5 + tt_pv as i32
