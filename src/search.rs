@@ -796,7 +796,13 @@ fn search<NODE: NodeType>(
                 && !is_direct_check
                 && is_quiet
                 && !is_win(beta)
-                && move_count >= (2818 + 78 * improvement / 16 + 1351 * depth * depth + 74 * history / 1024) / 1024
+                && move_count
+                    >= (2818
+                        + 78 * improvement / 16
+                        + 1351 * depth * depth
+                        + 74 * history / 1024
+                        + 256 * NODE::PV as i32)
+                        / 1024
             {
                 skip_quiets = true;
                 continue;
