@@ -796,12 +796,13 @@ fn search<NODE: NodeType>(
                 && !is_direct_check
                 && is_quiet
                 && !is_win(beta)
+                && td.stack[ply].laterality > 0
                 && move_count
-                    >= (2818
+                    >= (2000
                         + 78 * improvement / 16
                         + 1351 * depth * depth
                         + 74 * history / 1024
-                        + 256 * NODE::PV as i32)
+                        + 1024 * depth * depth * ply as i32 / td.stack[ply].laterality)
                         / 1024
             {
                 skip_quiets = true;
