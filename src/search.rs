@@ -801,7 +801,7 @@ fn search<NODE: NodeType>(
                         + 78 * improvement / 16
                         + 1351 * depth * depth
                         + 74 * history / 1024
-                        + 256 * NODE::PV as i32)
+                        + 768 * NODE::PV as i32)
                         / 1024
             {
                 skip_quiets = true;
